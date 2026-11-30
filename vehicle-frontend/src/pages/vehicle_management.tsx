@@ -15,7 +15,12 @@ export default function VehicleManagement() {
 
   const getVehicleData = async() => {
     try {
-      const res = await axiosClient.get('/api/vehicles/all')
+      const token = localStorage.getItem('token')
+      const res = await axiosClient.get('/api/vehicles/all', {
+        headers : {
+          Authorization: `Bearer ${token}`
+        }
+      })
       console.log('response dari server : ', res);
       setvehicles(res.data.data)
     } catch (error) {

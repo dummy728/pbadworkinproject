@@ -1,30 +1,33 @@
 import React, { createContext, useContext, useState } from 'react'
 
 interface AuthContextType {
+    token: string | null
     isAuthenticated: boolean
-    login: () => void
+    login: (token: string) => void
     logout: () => void
 }
 
 const AuthContext = createContext<AuthContextType | null>(null)
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-    const [isAuthenticated, setIsAuthenticated] = useState(
-        localStorage.getItem('isAuthenticated') === 'true'
+    const [token, setToken] = useState<string | null>(
+        localStorage.getItem('token')
     )
 
-    const login = () => {
-        localStorage.setItem('isAuthenticated', 'true')
-        setIsAuthenticated(true)
+    const login = (newToken : string) => {
+        localStorage.setItem('token', newToken)
+        setToken(newToken)
     }
 
     const logout = () => {
         localStorage.removeItem('isAuthenticated')
-        setIsAuthenticated(false)
+        setToken(null)
     }
 
+    const isAuthenticated = token !== null
+
     return (
-        <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
+        <AuthContext.Provider value={{ token, isAuthenticated, login, logout }}>
             {children}
         </AuthContext.Provider>
     )

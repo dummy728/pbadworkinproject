@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import axiosClient from '../api/axiosClient'
 
 const Login = () => {
     const [username, setUsername] = useState("")
@@ -11,19 +12,17 @@ const Login = () => {
 
     const { login } = useAuth()
 
-    const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleLogin = async(e: React.FormEvent) => {
         e.preventDefault()
 
-        if (username === "admin" && passWord === "admin") {
-
-            login()
-
-            const from = location.state?.from?.pathname || '/'
-
-            navigate(from, { replace: true })
-
-        } else {
-            alert("Login Anda salah!")
+        try {
+            const response = await axiosClient.post('/api/auth/login', {username : username, password : passWord});
+            const token = response.data.token
+            login(token)
+            const destination = location.state?.from?.pathname || '/home'
+            navigate(destination, { replace: true })
+        } catch (error) {
+            alert('Login gagal. periksa kembali username dan password anda.!')
         }
     }
 
