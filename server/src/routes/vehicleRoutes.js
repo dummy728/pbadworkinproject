@@ -7,7 +7,7 @@ const { authenticateToken } = require('../middleware/authMiddleWare');
 router.post('/', vehicleController.createVehicle);
 
 
-router.get("/all", authenticateToken, vehicleController.viewAllVehicles);
+router.get("/all", vehicleController.viewAllVehicles);
 router.get("/single/:id", vehicleController.viewSingleVehicle);
 router.put("/edit/:id", vehicleController.editVehicle);
 router.delete("/delete/:id", vehicleController.deleteVehicle);

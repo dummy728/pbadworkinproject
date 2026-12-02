@@ -1,158 +1,177 @@
-import { useState } from "react";
-import { FlatList, SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, View, TouchableHighlight } from "react-native";
+import React, { useEffect, useState, useCallback } from 'react';
+import {
+  StyleSheet,
+  Text,
+  View,
+  FlatList,
+  TouchableOpacity,
+  SafeAreaView,
+  ActivityIndicator,
+  RefreshControl,
+} from 'react-native';
+import apiClient from '../api/client';
+import { Vehicle } from '../types/vehicle';
 
 export default function HomeScreen({ navigation }: any) {
-  const [catatanPetugas, setCatatanPetugas] = useState<string>('')
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const vehicleData = [
-    {
-      id_car : '23ewf3f',
-      plateNumber: 'BK 1334 AD',
-      brand: 'Mclaren',
-      model: 'Artura',
-      status: 'Tersedia',
-    },
-    {
-      id_car : 'cxddfdf',
-      plateNumber: 'BK 1234 AB',
-      brand: 'Toyota',
-      model: 'Avanza',
-      status: 'Tersedia',
-    },
-    {
-      id_car : 'sfsdw43f',
-      plateNumber: 'BK 2234 AB',
-      brand: 'Mitsubishi',
-      model: 'XForce',
-      status: 'Tersedia',
-    },
-  ]
-
-  const sampleVehicle = {
-    plateNumber: 'BK 4562 RF',
-    brand: 'Bugatti',
-    model: 'Chiron',
-    status: 'Tersedia',
+  const fetchVehicles = async () => {
+    try {
+      setErrorMsg(null);
+      const response = await apiClient.get('/vehicles/all');
+      const listData = Array.isArray(response.data) ? response.data : response.data.data;
+      setVehicles(listData);
+    } catch (error: any) {
+      setErrorMsg('Gagal mengambil data dari server API.');
+      console.error('Fetch error:', error.message);
+    } finally {
+      setIsLoading(false);
+      setIsRefreshing(false);
+    }
   };
+
+  useEffect(() => {
+    fetchVehicles();
+  }, []);
+
+  // Handler saat pengguna menarik layar ke bawah
+  const onRefresh = useCallback(() => {
+    setIsRefreshing(true);
+    fetchVehicles();
+  }, []);
+
+  // 1. Tampilan Loading Awal
+  if (isLoading) {
+    return (
+      <View style={styles.centerContainer}>
+        <ActivityIndicator size="large" color="#2563EB" />
+        <Text style={styles.loadingText}>Memuat data armada...</Text>
+      </View>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>Sistem Peminjaman Kendaraan</Text>
-      <Text style={styles.subtitle}>Dashboard Petugas Lapangan</Text>
-      <View style={styles.inputBox}> 
-        <Text style={styles.label}>Catatan Pemeriksaan Cepat:</Text> 
-        <TextInput 
-          style={styles.input} 
-          placeholder="Ketik catatan kondisi unit..." 
-          value={catatanPetugas} 
-          onChangeText={(text) => setCatatanPetugas(text)} 
-        /> 
-      </View> 
-      {/* Kartu informasi kendaraan dengan Flexbox */} 
-      <View style={styles.card}> 
-        <View style={styles.cardHeader}> 
-          <Text style={styles.plateText}>{sampleVehicle.plateNumber}</Text> 
-          <View style={styles.badge}> 
-            <Text style={styles.badgeText}>{sampleVehicle.status}</Text> 
-          </View> 
-        </View> 
-        <Text style={styles.vehicleName}> 
-          {sampleVehicle.brand} {sampleVehicle.model} 
-        </Text> 
-        <TouchableOpacity 
-          style={styles.button} 
-          onPress={() => 
-            navigation.navigate('Detail', { 
-              vehicle: sampleVehicle, 
-              note: catatanPetugas, 
-            }) 
-          } 
-        > 
-          <Text style={styles.buttonText}>Lihat Detail Unit</Text> 
-        </TouchableOpacity> 
-      </View> 
-    </SafeAreaView>
-  )
-};
+      <Text style={styles.headerTitle}>Katalog Armada Kendaraan</Text>
 
+      {errorMsg && <Text style={styles.errorText}>{errorMsg}</Text>}
+
+      {/* 2. FlatList dengan Separator, Empty State, dan Pull-to-Refresh */}
+      <FlatList
+        data={vehicles}
+        keyExtractor={(item) => item.id.toString()}
+        contentContainerStyle={styles.listContainer}
+        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ListEmptyComponent={
+          <Text style={styles.emptyText}>Belum ada data kendaraan tersedia.</Text>
+        }
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing}
+            onRefresh={onRefresh}
+            colors={['#2563EB']}
+          />
+        }
+        renderItem={({ item }) => (
+          <TouchableOpacity
+            style={styles.card}
+            onPress={() =>
+              navigation.navigate('Detail', {
+                vehicle: item,
+                note: item.officerNote ?? '',
+              })
+            }
+          >
+            <View>
+              <Text style={styles.plateText}>{item.plateNumber}</Text>
+              <Text style={styles.modelText}>
+                {item.brand} {item.model}
+              </Text>
+            </View>
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>{item.status}</Text>
+            </View>
+          </TouchableOpacity>
+        )}
+      />
+    </SafeAreaView>
+  );
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#b9f1ff',
-    padding: 20,
+    backgroundColor: '#F3F4F6',
+    paddingHorizontal: 16,
+    paddingTop: 16,
   },
-  title: {
-    fontSize: 22,
+  centerContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#F3F4F6',
+  },
+  loadingText: {
+    marginTop: 10,
+    fontSize: 14,
+    color: '#4B5563',
+  },
+  headerTitle: {
+    fontSize: 20,
     fontWeight: 'bold',
     color: '#111827',
-    marginTop: 10,
+    marginBottom: 14,
   },
-  subtitle: {
-    fontSize: 14,
-    color: '#6B7280',
-    marginBottom: 20,
+  listContainer: {
+    paddingBottom: 24,
   },
-  inputBox: {
-    marginBottom: 20,
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#374151',
-    marginBottom: 6,
-  },
-  input: {
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 14,
+  separator: {
+    height: 10,
   },
   card: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 12,
     padding: 16,
-    elevation: 3, // Efek bayangan pada Android 
-  },
-  cardHeader: {
-    flexDirection: 'row', // Menyusun plat nomor & status secara horizontal 
+    borderRadius: 10,
+    flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
+    elevation: 2,
   },
   plateText: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
     color: '#1F2937',
   },
+  modelText: {
+    fontSize: 14,
+    color: '#6B7280',
+    marginTop: 2,
+  },
   badge: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#DBEAFE',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 6,
   },
   badgeText: {
-    color: '#166534',
+    color: '#1D4ED8',
     fontSize: 12,
     fontWeight: 'bold',
   },
-  vehicleName: {
-    fontSize: 15,
-    color: '#4B5563',
-    marginBottom: 16,
-  },
-  button: {
-    backgroundColor: '#2563EB',
-    paddingVertical: 12,
+  errorText: {
+    color: '#DC2626',
+    backgroundColor: '#FEE2E2',
+    padding: 10,
     borderRadius: 8,
-    alignItems: 'center',
+    marginBottom: 12,
+    textAlign: 'center',
   },
-  buttonText: {
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-    fontSize: 14,
+  emptyText: {
+    textAlign: 'center',
+    color: '#6B7280',
+    marginTop: 40,
   },
-})
+});
