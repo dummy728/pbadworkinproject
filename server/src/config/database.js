@@ -23,14 +23,15 @@ db.serialize(() => {
     );
 
     CREATE TABLE IF NOT EXISTS vehicles (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      plate_number TEXT NOT NULL,
-      brand TEXT NOT NULL,
-      model TEXT NOT NULL,
-      status TEXT NOT NULL,
-      officer_note TEXT,
-      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-    );
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  plate_number TEXT NOT NULL,
+  brand TEXT NOT NULL,
+  model TEXT NOT NULL,
+  status TEXT NOT NULL,
+  officer_note TEXT,
+  image_path TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
   `);
 });
 

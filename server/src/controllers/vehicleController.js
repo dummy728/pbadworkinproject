@@ -1,10 +1,10 @@
 const vehicleModel = require('../model/vehicleModel');
 
+
 const createVehicle = async (req, res) => {
   try {
     const vehicleData = req.body;
 
-    // Validasi wajib
     if (
       !vehicleData.plateNumber ||
       !vehicleData.brand ||
@@ -17,20 +17,30 @@ const createVehicle = async (req, res) => {
       });
     }
 
-    const created = await vehicleModel.createNewVehicle(vehicleData);
+    const imagePath = req.file
+      ? `/uploads/vehicles/${req.file.filename}`
+      : null;
+
+    const created = await vehicleModel.createNewVehicle({
+      ...vehicleData,
+      imagePath,
+    });
 
     res.status(201).json({
       message: 'Vehicle added successfully',
       data: created,
     });
+
   } catch (error) {
     console.error('Server error:', error);
+
     res.status(500).json({
       message: 'Server Error',
       serverMessage: error.message,
     });
   }
 };
+
 
 const viewAllVehicles = async(req,res) => {
   try {
@@ -68,24 +78,44 @@ const viewSingleVehicle = async(req,res) => {
   }
 }
 
-const editVehicle = async(req,res) => {
+
+const editVehicle = async (req, res) => {
   try {
-    id = req.params.id
-    const vehicleInput = req.body;
-    const rowData = await vehicleModel.editVehicle(id, vehicleInput);
+    const id = req.params.id;
+
+    const vehicleInput = {
+      ...req.body,
+      imagePath: req.file
+        ? `/uploads/vehicles/${req.file.filename}`
+        : null,
+    };
+
+    const rowData = await vehicleModel.editVehicle(
+      id,
+      vehicleInput
+    );
+
+    if (!rowData) {
+      return res.status(404).json({
+        message: 'Vehicle not found',
+      });
+    }
 
     res.status(200).json({
-      message: 'edit Vehicle successfully',
+      message: 'Edit vehicle successfully',
       data: rowData,
     });
+
   } catch (error) {
     console.error('Server error:', error);
+
     res.status(500).json({
       message: 'Server Error',
       serverMessage: error.message,
     });
   }
-}
+};
+
 
 const deleteVehicle = async(req,res) => {
   try {
