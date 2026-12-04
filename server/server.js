@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const vehicleRoutes = require('./src/routes/vehicleRoutes');
 const authRoutes = require('./src/routes/authRoutes');
@@ -6,6 +7,17 @@ const authRoutes = require('./src/routes/authRoutes');
 const PORT = process.env.PORT || 3000
 
 const app = express();
+
+// Serve uploaded images
+app.use(
+  '/uploads',
+  express.static(path.join(__dirname, 'uploads'))
+);
+
+console.log(
+  'Static directory:',
+  path.join(__dirname, 'uploads')
+);
 
 // Middleware
 app.use(cors({

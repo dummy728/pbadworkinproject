@@ -5,10 +5,12 @@ const { dbRun, dbGet, dbAll } = require("../middleware/sqlite_helpers");
  * @param {Object} body - { plateNumber, brand, model, status, officerNote }
  * @returns {Promise<Object>} - data yang baru dibuat
  */
+
 const createNewVehicle = async (body) => {
   const query = `
-    INSERT INTO vehicles (plate_number, brand, model, status, officer_note)
-    VALUES (?, ?, ?, ?, ?)
+    INSERT INTO vehicles
+    (plate_number, brand, model, status, officer_note, image_path)
+    VALUES (?, ?, ?, ?, ?, ?)
   `;
 
   const values = [
@@ -17,15 +19,17 @@ const createNewVehicle = async (body) => {
     body.model,
     body.status,
     body.officerNote ?? null,
+    body.imagePath ?? null,
   ];
 
   const result = await dbRun(query, values);
 
-  return {
-    id: result.lastID,
-    ...body,
-  };
+  return await dbGet(
+    `SELECT * FROM vehicles WHERE id = ?`,
+    [result.lastID]
+  );
 };
+
 
 /**
  * Retrieve all vehicles
@@ -54,6 +58,7 @@ const viewSingleVehicles = async (id) => {
  * @param {Object} body
  * @returns {Promise<Object|null>}
  */
+
 const editVehicle = async (id, body) => {
   const query = `
     UPDATE vehicles
@@ -61,7 +66,8 @@ const editVehicle = async (id, body) => {
         brand = ?,
         model = ?,
         status = ?,
-        officer_note = ?
+        officer_note = ?,
+        image_path = COALESCE(?, image_path)
     WHERE id = ?
   `;
 
@@ -71,24 +77,22 @@ const editVehicle = async (id, body) => {
     body.model,
     body.status,
     body.officerNote ?? null,
+    body.imagePath ?? null,
     id,
   ];
 
   const result = await dbRun(query, values);
 
-  // Vehicle not found
   if (result.changes === 0) {
     return null;
   }
 
-  // Retrieve the updated vehicle
-  const updatedVehicle = await dbGet(
+  return await dbGet(
     `SELECT * FROM vehicles WHERE id = ?`,
     [id]
   );
-
-  return updatedVehicle;
 };
+
 
 /**
  * Delete a vehicle
