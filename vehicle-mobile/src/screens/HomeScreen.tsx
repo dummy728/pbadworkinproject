@@ -3,6 +3,7 @@ import {
   StyleSheet,
   Text,
   View,
+  Image,
   FlatList,
   TouchableOpacity,
   SafeAreaView,
@@ -22,6 +23,7 @@ export default function HomeScreen({ navigation }: any) {
     try {
       setErrorMsg(null);
       const response = await apiClient.get('/vehicles/all');
+      console.log(response.data.data)
       const listData = Array.isArray(response.data) ? response.data : response.data.data;
       setVehicles(listData);
     } catch (error: any) {
@@ -76,25 +78,47 @@ export default function HomeScreen({ navigation }: any) {
           />
         }
         renderItem={({ item }) => (
-          <TouchableOpacity
-            style={styles.card}
-            onPress={() =>
-              navigation.navigate('Detail', {
-                vehicle: item,
-                note: item.officerNote ?? '',
-              })
-            }
-          >
-            <View>
-              <Text style={styles.plateText}>{item.plateNumber}</Text>
-              <Text style={styles.modelText}>
-                {item.brand} {item.model}
-              </Text>
-            </View>
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>{item.status}</Text>
-            </View>
-          </TouchableOpacity>
+           <TouchableOpacity
+    style={styles.card}
+    activeOpacity={0.75}
+    onPress={() =>
+      navigation.navigate('Detail', {
+        vehicle: item,
+        note: item.officer_note ?? '',
+      })
+    }
+  >
+    {/* Vehicle Image */}
+    <Image
+      source={{
+        uri: `http://172.22.118.23:3000${item.image_path}`,
+      }}
+      style={styles.vehicleImage}
+      resizeMode="contain"
+    />
+
+    {/* Vehicle Information */}
+    <View style={styles.vehicleInfo}>
+      <Text style={styles.plateText}>
+        {item.plate_number}
+      </Text>
+
+      <Text style={styles.modelText}>
+        {item.brand} {item.model}
+      </Text>
+
+      <View style={styles.badge}>
+        <Text style={styles.badgeText}>
+          {item.status}
+        </Text>
+      </View>
+    </View>
+
+    {/* Navigation Indicator */}
+    <View style={styles.arrowContainer}>
+      <Text style={styles.arrowText}>›</Text>
+    </View>
+  </TouchableOpacity>
         )}
       />
     </SafeAreaView>
@@ -104,63 +128,116 @@ export default function HomeScreen({ navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F8FAFC',
     paddingHorizontal: 16,
     paddingTop: 16,
   },
+
+  headerTitle: {
+    fontSize: 22,
+    fontWeight: '800',
+    color: '#0F172A',
+    marginBottom: 18,
+    letterSpacing: -0.5,
+  },
+
+  listContainer: {
+    paddingBottom: 24,
+  },
+
+  separator: {
+    height: 12,
+  },
+
+  // Vehicle Card
+  card: {
+    backgroundColor: '#FFFFFF',
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+    borderRadius: 14,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+  },
+
+  // Image on the left
+  vehicleImage: {
+    width: 115,
+    height: 80,
+    borderRadius: 10,
+    backgroundColor: '#F1F5F9',
+    objectFit : 'cover'
+  },
+
+  // Information on the right
+  vehicleInfo: {
+    flex: 1,
+    marginLeft: 14,
+    justifyContent: 'center',
+  },
+
+  plateText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#64748B',
+    letterSpacing: 0.8,
+    marginBottom: 5,
+  },
+
+  modelText: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: '#0F172A',
+    marginBottom: 10,
+  },
+
+  // Status Badge
+  badge: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#DBEAFE',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 20,
+  },
+
+  badgeText: {
+    color: '#1D4ED8',
+    fontSize: 11,
+    fontWeight: '700',
+    textTransform: 'capitalize',
+  },
+
+  // Arrow on the right
+  arrowContainer: {
+    paddingLeft: 6,
+  },
+
+  arrowText: {
+    fontSize: 26,
+    color: '#94A3B8',
+    fontWeight: '300',
+  },
+
+  // Existing states
   centerContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F8FAFC',
   },
+
   loadingText: {
     marginTop: 10,
     fontSize: 14,
-    color: '#4B5563',
+    color: '#64748B',
   },
-  headerTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#111827',
-    marginBottom: 14,
-  },
-  listContainer: {
-    paddingBottom: 24,
-  },
-  separator: {
-    height: 10,
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    padding: 16,
-    borderRadius: 10,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    elevation: 2,
-  },
-  plateText: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#1F2937',
-  },
-  modelText: {
-    fontSize: 14,
-    color: '#6B7280',
-    marginTop: 2,
-  },
-  badge: {
-    backgroundColor: '#DBEAFE',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 6,
-  },
-  badgeText: {
-    color: '#1D4ED8',
-    fontSize: 12,
-    fontWeight: 'bold',
-  },
+
   errorText: {
     color: '#DC2626',
     backgroundColor: '#FEE2E2',
@@ -169,9 +246,10 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     textAlign: 'center',
   },
+
   emptyText: {
     textAlign: 'center',
-    color: '#6B7280',
+    color: '#64748B',
     marginTop: 40,
   },
 });

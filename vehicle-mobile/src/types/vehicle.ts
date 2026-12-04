@@ -1,8 +1,9 @@
 export interface Vehicle {
   id: number;
-  plateNumber: string;
+  plate_number: string;
   brand: string;
   model: string;
   status: string;
-  officerNote?: string | null;
+  officer_note?: string | null;
+  image_path : string
 }
