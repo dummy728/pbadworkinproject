@@ -1,8 +1,11 @@
 const express = require('express');
 const path = require('path');
 const cors = require('cors');
-const vehicleRoutes = require('./src/routes/vehicleRoutes');
-const authRoutes = require('./src/routes/authRoutes');
+const vehicleRoutes = require('./src/routes/vehicle.routes');
+const authRoutes = require('./src/routes/auth.routes');
+const rentalRoutes = require('./src/routes/rental.routes');
+const customerRoutes = require('./src/routes/customer.routes');
+const staffRoutes = require('./src/routes/staff.routes');
 
 const PORT = process.env.PORT || 3000
 
@@ -33,6 +36,9 @@ app.get('/', (req, res) => {
 
 app.use('/api/vehicles', vehicleRoutes);
 app.use('/api/auth', authRoutes);
+app.use("/api/rentals", rentalRoutes);
+app.use("/api/customer", customerRoutes);
+app.use("/api/staff", staffRoutes);
 
 // 404 Handler
 app.use((req, res) => {

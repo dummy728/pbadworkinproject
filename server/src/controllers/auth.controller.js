@@ -1,11 +1,11 @@
-const userModel = require('../model/userModel');
+const userModel = require('../model/user.model');
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 
 const JWT_SECRET = process.env.JWT_SECRET || 'rahasia_development';
 
 const register = async (req, res) => {
-  const { username, email, password } = req.body;
+  const { username, email, password, role } = req.body;
 
   if (!username || !email || !password) {
     return res.status(400).json({
@@ -16,10 +16,11 @@ const register = async (req, res) => {
   try {
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const newUser = await userModel.createNewUser({
+    const newUser = await userModel.createUser({
       username,
       email,
-      password: hashedPassword
+      password: hashedPassword,
+      role
     });
 
     return res.status(201).json({
@@ -41,7 +42,7 @@ const login = async (req, res) => {
   const { username, password } = req.body;
 
   // 1. Cari user berdasarkan email di database
-  const user = await userModel.findUser(username);
+  const user = await userModel.findUserByUsername(username);
   if (!user) {
     return res.status(401).json({ message: 'username tidak ditemukan!!' });
   }
@@ -54,7 +55,9 @@ const login = async (req, res) => {
 
   // 3. Buat JWT dengan masa berlaku 30 menit
   const token = jwt.sign(
-    { id: user.id, email: user.email },
+    { id: user.user_id,
+    email: user.email,
+    role: user.role },
     JWT_SECRET,
     { expiresIn: '20m' }
   );

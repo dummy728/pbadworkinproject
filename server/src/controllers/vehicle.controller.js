@@ -1,4 +1,4 @@
-const vehicleModel = require('../model/vehicleModel');
+const vehicleModel = require('../model/vehicle.model');
 
 
 const createVehicle = async (req, res) => {

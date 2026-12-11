@@ -1,4 +1,5 @@
-const { dbRun, dbGet, dbAll } = require("../middleware/sqlite_helpers");
+const { dbRun, dbGet, dbAll } = require("../utils/sqlite_helpers");
+const { generateId } = require("../utils/uuidgen");
 
 /**
  * Insert kendaraan baru
@@ -7,13 +8,15 @@ const { dbRun, dbGet, dbAll } = require("../middleware/sqlite_helpers");
  */
 
 const createNewVehicle = async (body) => {
+  const id = generateId(8);
   const query = `
     INSERT INTO vehicles
-    (plate_number, brand, model, status, officer_note, image_path)
-    VALUES (?, ?, ?, ?, ?, ?)
+    (vehicle_id, plate_number, brand, model, status, officer_note, image_path)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
   `;
 
   const values = [
+    id,
     body.plateNumber,
     body.brand,
     body.model,
@@ -25,7 +28,7 @@ const createNewVehicle = async (body) => {
   const result = await dbRun(query, values);
 
   return await dbGet(
-    `SELECT * FROM vehicles WHERE id = ?`,
+    `SELECT * FROM vehicles WHERE vehicle_id = ?`,
     [result.lastID]
   );
 };
@@ -47,7 +50,7 @@ const viewAllVehicles = async () => {
  * @returns {Promise<Object|null>}
  */
 const viewSingleVehicles = async (id) => {
-  const query = `SELECT * FROM vehicles WHERE id = ?`;
+  const query = `SELECT * FROM vehicles WHERE vehicle_id = ?`;
 
   return await dbGet(query, [id]);
 };
@@ -88,7 +91,7 @@ const editVehicle = async (id, body) => {
   }
 
   return await dbGet(
-    `SELECT * FROM vehicles WHERE id = ?`,
+    `SELECT * FROM vehicles WHERE vehicle_id = ?`,
     [id]
   );
 };
@@ -100,7 +103,7 @@ const editVehicle = async (id, body) => {
  * @returns {Promise<boolean>}
  */
 const deleteVehicle = async (id) => {
-  const query = `DELETE FROM vehicles WHERE id = ?`;
+  const query = `DELETE FROM vehicles WHERE vehicle_id = ?`;
 
   const result = await dbRun(query, [id]);
 
