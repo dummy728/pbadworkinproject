@@ -3,7 +3,15 @@
   "WorkspaceRootPath": "C:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|c:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|c:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|c:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\models\\vehicle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|solutionrelative:models\\vehicle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|C:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
@@ -11,16 +19,8 @@
       "RelativeMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|solutionrelative:mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|c:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|c:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\vehicle-desktop.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|solutionrelative:vehicle-desktop.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|c:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\models\\vehicle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|solutionrelative:models\\vehicle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FAB663A6-BD35-7F5B-BB22-D74722B2D236}|vehicle-desktop.csproj|c:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\mainform.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
@@ -34,7 +34,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -42,7 +42,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "MainForm.cs [Design]",
               "DocumentMoniker": "C:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\MainForm.cs",
               "RelativeDocumentMoniker": "MainForm.cs",
@@ -54,26 +54,26 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 1,
               "Title": "Vehicle.cs",
               "DocumentMoniker": "C:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\Models\\Vehicle.cs",
               "RelativeDocumentMoniker": "Models\\Vehicle.cs",
               "ToolTip": "C:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\Models\\Vehicle.cs",
               "RelativeToolTip": "Models\\Vehicle.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-10T07:14:30.434Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "MainForm.cs",
               "DocumentMoniker": "C:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\MainForm.cs",
               "RelativeDocumentMoniker": "MainForm.cs",
               "ToolTip": "C:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\MainForm.cs",
               "RelativeToolTip": "MainForm.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAcAAAAVAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-10T06:32:17.813Z",
               "EditorCaption": ""
@@ -92,7 +92,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "vehicle-desktop.csproj",
               "DocumentMoniker": "C:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\vehicle-desktop.csproj",
               "RelativeDocumentMoniker": "vehicle-desktop.csproj",
@@ -100,12 +100,11 @@
               "RelativeToolTip": "vehicle-desktop.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-12-10T07:13:11.265Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-10T07:13:11.265Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "MainForm.Designer.cs",
               "DocumentMoniker": "C:\\src\\codes\\pbadworkinproject\\vehicle-desktop\\MainForm.Designer.cs",
               "RelativeDocumentMoniker": "MainForm.Designer.cs",
